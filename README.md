@@ -55,5 +55,61 @@ Creates analytics-ready fact, dimension, and aggregation tables.
 - `agg_order_time`
 - `agg_user_behavior`
 
+## Data Quality and Validation
+
+The pipeline implements data quality checks across the Bronze, Silver, and Gold layers.
+
+Validation includes:
+
+- Record count verification.
+- Duplicate record detection.
+- Null value checks.
+- Schema validation.
+- Referential integrity checks.
+- Duplicate order-product combination checks.
+
+## Automated Testing and CI
+
+The project uses **PyTest** for unit testing and **GitHub Actions** for Continuous Integration.
+
+Automated tests validate:
+
+- Record count checking functions.
+- Duplicate detection functions.
+- Null checking functions.
+- Schema validation functions.
+
+GitHub Actions automatically executes the test suite when changes are pushed to the main branch or a pull request is created.
+
+## Workflow Orchestration
+
+The ETL pipeline is orchestrated using **Databricks Workflows** with three dependent tasks:
+
+1. `Bronze_Ingestion` – Loads raw CSV datasets and creates Bronze Parquet files.
+2. `Silver_Transformation` – Cleans and validates the Bronze datasets.
+3. `Gold_Transformation` – Builds analytical fact, dimension, and aggregation tables.
+
+The tasks execute sequentially based on their dependencies.
+
+## Project Status
+
+| Component | Status |
+|---|---|
+| Bronze ingestion | Completed |
+| Silver transformations | Completed |
+| Gold data modelling | Completed |
+| Databricks workflow orchestration | Completed |
+| GitHub repository integration | Completed |
+| PyTest unit tests | Passing |
+| GitHub Actions CI | Passing |
+
+## Future Enhancements
+
+- Implement Databricks Asset Bundles for deployment automation.
+- Expand automated data quality testing.
+- Build an interactive Power BI dashboard.
+- Improve pipeline parameterization and reusability.
+
+
 
 
