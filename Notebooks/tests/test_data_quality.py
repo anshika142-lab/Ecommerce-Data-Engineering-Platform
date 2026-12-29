@@ -1,26 +1,28 @@
-def test_expected_bronze_record_counts():
-    expected_counts = {
-        "orders": 3421083,
-        "prior": 32434489,
-        "train": 1384617,
-        "products": 49688,
-        "aisles": 134,
-        "departments": 21
-    }
-
-    assert len(expected_counts) == 6
+from src.data_quality import (
+    check_record_count,
+    check_duplicates,
+    check_nulls,
+    check_schema
+)
 
 
-def test_expected_gold_table_counts():
-    expected_counts = {
-        "fact_order_products": 33819106,
-        "dim_products": 49688,
-        "dim_orders": 3421083,
-        "dim_users": 206209,
-        "agg_product_performance": 49685,
-        "agg_department_performance": 21,
-        "agg_order_time": 168,
-        "agg_user_behavior": 206209
-    }
+def test_record_count():
+    assert check_record_count(100, 100)
+    assert not check_record_count(90, 100)
 
-    assert len(expected_counts) == 8
+
+def test_duplicates():
+    assert check_duplicates(0)
+    assert not check_duplicates(2)
+
+
+def test_nulls():
+    assert check_nulls(0)
+    assert not check_nulls(5)
+
+
+def test_schema():
+    expected = ["order_id", "user_id", "product_id"]
+    actual = ["order_id", "user_id", "product_id"]
+
+    assert check_schema(actual, expected)
